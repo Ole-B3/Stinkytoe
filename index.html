@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="indexstyle.css">
+    <title>Stinkytoe</title>
+</head>
+<body>
+    <h1>Stinkytoe</h1>
+
+    <p>username:</p>
+    <input type="text" id="usernameInput" maxlength="20"><br><br>
+
+    <p>enter room code:</p>
+    <input type="text" id="roomCodeInput" name="roomCode" value=""><br><br>
+    <button onclick="joinRoom()">go to room</button>
+    <p>or</p>
+    <button onclick="createRoom()">create room</button>
+
+    <script>
+        function goToRoom(code) {
+            const name = document.getElementById('usernameInput').value.trim();
+            if (!name) {
+                alert('Please enter a username first.');
+                return;
+            }
+            location.href = 'room.html?code=' + encodeURIComponent(code) +
+                            '&name=' + encodeURIComponent(name);
+        }
+
+        function joinRoom() {
+            const code = document.getElementById('roomCodeInput').value.trim();
+            if (!code) {
+                alert('Please enter a room code.');
+                return;
+            }
+            goToRoom(code);
+        }
+
+        function createRoom() {
+            goToRoom(Math.random().toString(36).slice(2, 8));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room</title>
+</head>
+<body>
+    <h1 id="roomTitle">Room</h1>
+    <input type="text" id="messageInput" placeholder="Type your message here..."><br><br>
+    <button onclick="sendMessage()">Send</button>
+    <div id="chatBox" style="border: 1px solid black; width: 50%; height: 300px; overflow-y: scroll;"></div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        let username = params.get('name');
+
+        if (!username) {
+            username = (prompt('Choose a username:') || '').trim() || 'Anonymous';
+        }
+
+        if (code) {
+            document.title = `Room (${code})`;
+            document.getElementById('roomTitle').textContent = `Room (${code})`;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const chatBox = document.getElementById('chatBox');
+            const msg = document.createElement('div');
+
+            const nameTag = document.createElement('span');
+            nameTag.textContent = username;
+            nameTag.style.fontWeight = 'bold';
+            nameTag.style.color = '#2a6fdb';
+            nameTag.style.marginRight = '8px';
+
+            msg.appendChild(nameTag);
+            msg.appendChild(document.createTextNode(text));
+            chatBox.appendChild(msg);
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+            input.value = '';
+            input.focus();
+        }
+
+        document.getElementById('messageInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
